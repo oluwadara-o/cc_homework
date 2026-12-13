@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" pages="2">
+<mxfile host="app.diagrams.net" pages="4">
   <diagram name="Design Flow" id="aLV-qFp0-ybiow31XSk9">
-    <mxGraphModel dx="992" dy="522" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1584" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -118,13 +118,13 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="_SqZKSh0F9uX9u_UxSjh-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;ol dir=&quot;auto&quot; style=&quot;box-sizing: border-box; margin-top: 0px; margin-bottom: 16px; padding-left: 2em; color: rgb(31, 35, 40); font-family: &amp;quot;Mona Sans VF&amp;quot;, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, &amp;quot;Noto Sans Backtick Fix&amp;quot;, &amp;quot;Noto Sans&amp;quot;, Helvetica, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;; font-size: 16px; text-align: start; background-color: rgb(255, 255, 255);&quot;&gt;&lt;li style=&quot;box-sizing: border-box;&quot;&gt;&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); color: light-dark(rgb(31, 35, 40), rgb(205, 208, 212));&quot;&gt;The user registers with /register endpoint which stores their password hash.&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box;&quot;&gt;&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); color: light-dark(rgb(31, 35, 40), rgb(205, 208, 212));&quot;&gt;When the user logs in their password is rehashed and compared with the password hash in the auth table. On succesful login a JWT token is provided for authoristion to the posts APIs&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box;&quot;&gt;&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(18, 18, 18)); color: light-dark(rgb(31, 35, 40), rgb(205, 208, 212));&quot;&gt;The token is included in the header for each request.&amp;nbsp; If the user tries to access the posts API endpoints with no token or an invalid token, an erorr is raised&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box; margin-top: 0.25em;&quot;&gt;When a user creates a new post- a new entry is created in the posts table. For each new topic also create a new row in the topics table&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box; margin-top: 0.25em;&quot;&gt;When a user reacts to a post- query the post table to check if post is available and get the author- a new row is created if the user hasn&#39;t reacted before or updated if they have (reactions are blocked if user is the author)&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box; margin-top: 0.25em;&quot;&gt;When a user comments on a post- query the post table to check if post is available and get the author- a new row is created with the comment&lt;/li&gt;&lt;li style=&quot;box-sizing: border-box; margin-top: 0.25em;&quot;&gt;When a user wants to view a post. The posts that are not expired are joined with the comments and a group by like types to give the likes/dislikes&lt;/li&gt;&lt;/ol&gt;" vertex="1">
-          <mxGeometry height="650" width="370" x="30" y="250" as="geometry" />
+          <mxGeometry height="650" width="370" x="30" y="530" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="svARgFIv7sJ1sb9nP9ha" name="Table Design">
-    <mxGraphModel dx="1248" dy="656" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1693" dy="933" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -178,7 +178,7 @@
             <mxRectangle height="30" width="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="_Vka8tb0R2BKdL3N5LOG-19" parent="_Vka8tb0R2BKdL3N5LOG-17" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="failed_login_attempts" vertex="1">
+        <mxCell id="_Vka8tb0R2BKdL3N5LOG-19" parent="_Vka8tb0R2BKdL3N5LOG-17" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
           <mxGeometry height="30" width="150" x="30" as="geometry">
             <mxRectangle height="30" width="150" as="alternateBounds" />
           </mxGeometry>
@@ -402,6 +402,123 @@
           <mxGeometry height="30" width="150" x="30" as="geometry">
             <mxRectangle height="30" width="150" as="alternateBounds" />
           </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="HNYCkbrRieVyemjzkB-y" name="Page-3">
+    <mxGraphModel dx="19640" dy="10820" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="JcqyEhYeP-u6VHwsG0qV" name="Page-4">
+    <mxGraphModel dx="2493" dy="1333" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Actor" vertex="1">
+          <mxGeometry height="60" width="30" x="-627" y="-31" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-2" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="Auth Table" vertex="1">
+          <mxGeometry height="60" width="60" x="5" y="-51" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Auth API" vertex="1">
+          <mxGeometry height="60" width="120" x="-238" y="-51" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Posts API" vertex="1">
+          <mxGeometry height="60" width="120" x="-238" y="39" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-9" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="Post Table" vertex="1">
+          <mxGeometry height="60" width="60" x="-18" y="19" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-12" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="Likes Table" vertex="1">
+          <mxGeometry height="56" width="60" y="99" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-13" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="Topics Table" vertex="1">
+          <mxGeometry height="60" width="60" x="122" y="19" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-14" parent="1" style="shape=datastore;whiteSpace=wrap;html=1;" value="Comments Table" vertex="1">
+          <mxGeometry height="60" width="60" x="5" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-15" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.3;entryDx=0;entryDy=0;startArrow=classic;startFill=1;" target="qTIZNHOQdKFp2vPNZCx8-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-118" y="-31" as="sourcePoint" />
+            <mxPoint x="-68" y="-81" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-16" edge="1" parent="1" source="qTIZNHOQdKFp2vPNZCx8-8" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="qTIZNHOQdKFp2vPNZCx8-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-118" y="109" as="sourcePoint" />
+            <mxPoint x="-68" y="59" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-17" connectable="0" parent="qTIZNHOQdKFp2vPNZCx8-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;b&gt;(4) POST Posts&lt;/b&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2637" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-18" edge="1" parent="1" source="qTIZNHOQdKFp2vPNZCx8-9" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="qTIZNHOQdKFp2vPNZCx8-13" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="32" y="68.5" as="sourcePoint" />
+            <mxPoint x="122" y="68.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-21" edge="1" parent="1" source="qTIZNHOQdKFp2vPNZCx8-8" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="qTIZNHOQdKFp2vPNZCx8-14" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.3072" as="geometry">
+            <Array as="points">
+              <mxPoint x="-68" y="69" />
+              <mxPoint x="-68" y="216.7" />
+              <mxPoint x="5" y="216.7" />
+            </Array>
+            <mxPoint x="-178" y="299" as="sourcePoint" />
+            <mxPoint x="-128" y="249" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qTIZNHOQdKFp2vPNZCx8-22" connectable="0" parent="qTIZNHOQdKFp2vPNZCx8-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="(6) Posts/Comments" vertex="1">
+          <mxGeometry relative="1" x="0.3038" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-1" parent="1" style="swimlane;swimlaneCorners=1;startSize=0;" value="" vertex="1">
+          <mxGeometry height="240" width="200" x="-289" y="-115" as="geometry">
+            <mxRectangle height="44" width="50" x="-289" y="-115" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-10" parent="Og3CuAEwG9C1dXK73-yw-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=13;" value="Container/Single Replica Pod" vertex="1">
+          <mxGeometry height="30" width="115" x="36" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Load Balancer" vertex="1">
+          <mxGeometry height="60" width="120" x="-483" y="-35" as="geometry" />
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-8" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-66" y="126" as="sourcePoint" />
+            <mxPoint x="-2.6700000000000017" y="126" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-9" parent="1" style="swimlane;swimlaneCorners=1;startSize=0;" value="" vertex="1">
+          <mxGeometry height="395" width="271" x="-42" y="-136" as="geometry" />
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-11" parent="Og3CuAEwG9C1dXK73-yw-9" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Persistent Volume/Claim" vertex="1">
+          <mxGeometry height="52" width="115" x="51" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-12" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;exitX=1;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-365.95" y="-3" as="sourcePoint" />
+            <mxPoint x="-289" y="-3" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-13" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;curved=1;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-597" y="-1" as="sourcePoint" />
+            <mxPoint x="-489.66" y="-1" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Og3CuAEwG9C1dXK73-yw-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="HTTP Requests" vertex="1">
+          <mxGeometry height="30" width="60" x="-586" y="-31" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
